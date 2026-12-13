@@ -13,10 +13,13 @@ Backend:
 
 | Variable | Purpose |
 | --- | --- |
-| `MONGODB_URI` | MongoDB connection string (required) |
+| `MONGODB_URI` | MongoDB connection string. Alternatively set the three variables below and the URI is built for you. |
 | `MONGODB_DB` | Database name (default `sharework_<site>`) |
 | `DEMO_PASSWORD` | Password seeded for the customer demo account (default `DemoOnly2026!`) |
 | `ADMIN_PASSWORD` | Password seeded for the admin demo account (defaults to `DEMO_PASSWORD`) |
+| `MONGODB_CLUSTER` | Atlas cluster host, e.g. `cluster0.xxxxx.mongodb.net` |
+| `MONGODB_USER` | Database user name |
+| `MONGODB_PASSWORD` | Database user password |
 | `PORT` | Listen port (default 4000) |
 
 Frontend (read at build time):
@@ -44,6 +47,7 @@ Then open http://localhost:3000. Demo accounts: `admin@demo.example` and `custom
 3. `/site/:id` now resolves the catalog entry from the URL path instead of always rendering the first entry (the supplied code ignored the path segment).
 4. Added `GET /api/health` for host health checks and uptime checks.
 5. Added `.gitignore` and these deployment notes; documented the environment variables the original README left implicit.
+6. The database connection can be supplied as separate `MONGODB_CLUSTER` / `MONGODB_USER` / `MONGODB_PASSWORD` values, so the password can be kept in the host's secret store instead of a single copied URI.
 
 ## Notes
 
