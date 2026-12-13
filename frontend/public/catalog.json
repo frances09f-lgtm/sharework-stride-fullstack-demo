@@ -1,0 +1,14 @@
+[
+  {
+    "id": "stride",
+    "name": "Stride",
+    "category": "Shoes",
+    "headline": "MOVE BEYOND.",
+    "bg": "#dce6ff",
+    "fg": "#1729b8",
+    "kind": "shop",
+    "art": "shoe",
+    "layout": 1,
+    "price": 1099
+  }
+]
